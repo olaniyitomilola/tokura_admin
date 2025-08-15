@@ -14,6 +14,7 @@ const Images = () => {
       try {
         const res = await fetch(`${baseURL}/images`);
         const data = await res.json();
+        console.log(data)
         if (Array.isArray(data)) setImages(data);
       } catch (err) {
         console.error("Error fetching images:", err);
