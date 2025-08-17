@@ -9,6 +9,14 @@ import Products from '../pages/Products';
 import Layout from '../layout/Layout';
 import ScrollToTop from '../component/ScrollToTop';
 import SiteComponents from '../pages/SiteComponents';
+import Visitors from '../pages/Visitors';
+import Subscribers from '../pages/Subscribers';
+import Orders from '../pages/Orders';
+import OrderDetails from '../pages/OrderDetails';
+
+
+
+
 
 const AppRoutes = () => (
     <Router>
@@ -20,6 +28,11 @@ const AppRoutes = () => (
                 <Route path="/products/:id" element={<ProductDetails />} />
                 <Route path="images" element={<Images />} />
                 <Route path="products" element={<Products />} />
+                <Route path="visitors" element={<Visitors />} />
+                <Route path="subscribers" element={<Subscribers />} />
+                <Route path="orders" element={<Orders />} />
+                <Route path="orders/:id" element={<OrderDetails />} />
+
                 <Route path='components' element= {<SiteComponents/>} />
             </Route>
             <Route path="*" element={<NotFound />} />

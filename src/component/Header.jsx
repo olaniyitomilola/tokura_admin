@@ -4,9 +4,14 @@ import logo from '../assets/logo.png';
 
 const navLinks = [
   { name: 'Insights.', path: '/' },
-  { name: 'Images.', path: '/images' },
   { name: 'Products.', path: '/products' },
-  {name: 'Components', path: '/components'}
+  { name: 'Orders.', path: '/orders' },
+
+  { name: 'Visitors.', path: '/visitors' },
+  { name: 'Subscribers.', path: '/subscribers' },
+  { name: 'Components', path: '/components' },
+   { name: 'Images.', path: '/images' },
+
 ];
 
 const Header = () => {

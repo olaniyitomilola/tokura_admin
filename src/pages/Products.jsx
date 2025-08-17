@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Plus } from "lucide-react"; // ✅ add this
 import AddProductForm from "../component/AddProductForm";
 import ProductCard from "../component/ProductCard";
 
@@ -9,7 +10,7 @@ const Products = () => {
   const [filtered, setFiltered] = useState([]);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [type,setType] = useState('All')
+  const [type, setType] = useState("All");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [showModal, setShowModal] = useState(false);
@@ -44,11 +45,9 @@ const Products = () => {
     if (category !== "All") {
       result = result.filter((p) => p.category === category);
     }
-    if(type != "All"){
-      result = result.filter((p)=> p.type === type)
+    if (type !== "All") {
+      result = result.filter((p) => p.type === type);
     }
-
-
 
     setFiltered(result);
   }, [search, type, category, products]);
@@ -61,7 +60,7 @@ const Products = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto py-12 removeScroll">
+    <div className="max-w-7xl mx-auto py-12 removeScroll relative">
       <div className="text-center mb-10 py-5 text-white bg-black">
         <h1 className="text-xl sm:text-2xl md:text-4xl font-bold">Manage Products</h1>
         <p className="mt-2">Add, view, and manage all your product listings.</p>
@@ -69,13 +68,6 @@ const Products = () => {
 
       {/* Controls */}
       <div className="flex flex-col md:flex-row items-start md:items-center gap-4 mb-6">
-        <button
-          onClick={() => setShowModal(true)}
-          className="bg-black text-white px-5 py-2 rounded-lg hover:bg-gray-800 transition"
-        >
-          + Add Product
-        </button>
-
         <input
           type="text"
           placeholder="Search products"
@@ -123,6 +115,14 @@ const Products = () => {
           ))}
         </div>
       )}
+
+      {/* ✅ Floating Add Button */}
+      <button
+        onClick={() => setShowModal(true)}
+        className="fixed bottom-6 right-6 bg-black text-white p-4 rounded-full shadow-lg hover:bg-gray-800 transition"
+      >
+        <Plus size={24} />
+      </button>
 
       {/* Modal */}
       {showModal && (
