@@ -6,7 +6,7 @@ const Layout = () => {
     return (
         <div className="flex h-screen overflow-hidden select-none">
             <Header />
-            <div className='flex flex-col removeScroll flex-1 overflow-hidden' >
+            <div className='flex flex-col flex-1 overflow-hidden' >
                 <Body />
             </div>
             
